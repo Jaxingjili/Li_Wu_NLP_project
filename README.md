@@ -2,6 +2,8 @@
 
 The first rewrite pilot is available. [Pilot workflow and results](pilot/README.md)
 
+The formal S&P Ratings input snapshot is available. [Sample review and validation](benchmarks/ratings/README.md)
+
 This NLP course project studies what companies disclose in 10-K risk factors and how they draft those disclosures. Moving a natural-gas price increase from the beginning of a sentence to the end can preserve the claim. Changing a contract’s price reset from 90 days to 30 days changes the exposure.
 
 ## Planned work

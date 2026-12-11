@@ -1,0 +1,64 @@
+{"passage_id": "RG02-A-D", "split": "test", "source_text": "During a period of volatile interest rates, refinancing activity led to more new rating assignments for our business."}
+{"passage_id": "RG02-A-I", "split": "test", "source_text": "We handled a higher number of new credit-rating mandates because of refinancing activity amid swings in interest rates."}
+{"passage_id": "RG02-B-D", "split": "test", "source_text": "As interest rates fluctuated, refinancing activity resulted in fewer new assignments for our ratings operation."}
+{"passage_id": "RG02-B-I", "split": "test", "source_text": "The number of new ratings engagements we handled fell as a result of refinancing activity in a volatile interest-rate environment."}
+{"passage_id": "RG03-A-D", "split": "test", "source_text": "Weaker capital markets made investors less willing to buy new rated debt, which reduced the number of new debt issues we rated."}
+{"passage_id": "RG03-A-I", "split": "test", "source_text": "We rated fewer new debt offerings because weaker capital markets made investors less willing to buy newly issued rated debt."}
+{"passage_id": "RG03-B-D", "split": "test", "source_text": "Weak capital-market conditions made issuers less willing to sell new rated debt, so we rated fewer new issues."}
+{"passage_id": "RG03-B-I", "split": "test", "source_text": "The count of new debt offerings that we rated fell as difficult markets made borrowers less inclined to issue rated debt."}
+{"passage_id": "RG04-A-D", "split": "test", "source_text": "Greater market volatility led to fewer new offerings of corporate debt and fewer rating assignments in that sector. Both declines were confined to corporate debt."}
+{"passage_id": "RG04-A-I", "split": "test", "source_text": "New ratings assignments declined only for corporate debt because greater market volatility reduced new offerings only in that sector."}
+{"passage_id": "RG04-B-D", "split": "test", "source_text": "As capital markets grew more volatile, fewer new offerings of corporate and public-sector debt led to fewer rating assignments in both sectors."}
+{"passage_id": "RG04-B-I", "split": "test", "source_text": "New ratings engagements fell for both company and public-sector debt after more volatile markets curbed offerings in both segments."}
+{"passage_id": "RG05-A-D", "split": "test", "source_text": "Investors began relying less on external ratings in investment decisions, which could reduce client demand for our ratings."}
+{"passage_id": "RG05-A-I", "split": "test", "source_text": "Demand for our rating services may decline because investors have started using outside ratings less often when making investment decisions."}
+{"passage_id": "RG05-B-D", "split": "test", "source_text": "Investors turned to external credit ratings less often when making investments, which reduced demand for our rating services."}
+{"passage_id": "RG05-B-I", "split": "test", "source_text": "Client demand for our ratings fell because investors started placing less reliance on external ratings in their investment decisions."}
+{"passage_id": "RG06-A-D", "split": "test", "source_text": "New rules changed how clients used external ratings in investment decisions, which increased demand for our ratings."}
+{"passage_id": "RG06-A-I", "split": "test", "source_text": "Client demand for our ratings rose because revised rules changed how clients brought external ratings into their investment decisions."}
+{"passage_id": "RG06-B-D", "split": "test", "source_text": "Revised rules altered how clients used external credit ratings when investing, which reduced demand for our ratings."}
+{"passage_id": "RG06-B-I", "split": "test", "source_text": "We saw less demand for our credit ratings because new rules changed the use of such ratings in client investment decisions."}
+{"passage_id": "RG07-A-D", "split": "test", "source_text": "Under new rating-agency rules, affected clients had to rotate to a different provider, reducing demand for our ratings."}
+{"passage_id": "RG07-A-I", "split": "test", "source_text": "We lost demand from affected clients because a new rule required those clients to move their ratings work to another agency."}
+{"passage_id": "RG07-B-D", "split": "test", "source_text": "New rating-agency rules removed the external-rating requirement. Affected clients bought fewer ratings as a result, reducing demand for our rating services among those clients."}
+{"passage_id": "RG07-B-I", "split": "test", "source_text": "Demand for our ratings fell among affected clients because revised rules ended the obligation to obtain an external rating and the clients bought fewer ratings."}
+{"passage_id": "RG08-A-D", "split": "test", "source_text": "New restrictions on external ratings led covered clients to use them less often in their investment decisions, reducing demand for our ratings only among those clients."}
+{"passage_id": "RG08-A-I", "split": "test", "source_text": "Demand for our ratings fell only among covered clients because new restrictions led those clients to use external ratings less often in their investment decisions."}
+{"passage_id": "RG08-B-D", "split": "test", "source_text": "New restrictions on external ratings led covered clients and other investor clients to use them less often in their investment decisions, reducing demand for our ratings in both groups."}
+{"passage_id": "RG08-B-I", "split": "test", "source_text": "Demand for our ratings fell among covered clients and other investor clients because new restrictions led both groups to use external ratings less often in their investment decisions."}
+{"passage_id": "RG09-A-D", "split": "test", "source_text": "New credit-rating rules required us to prepare additional regulatory reports, which could raise our compliance costs."}
+{"passage_id": "RG09-A-I", "split": "test", "source_text": "Our compliance expenses may increase because new credit-rating rules required us to prepare additional regulatory reports."}
+{"passage_id": "RG09-B-D", "split": "test", "source_text": "New credit-rating rules required us to prepare additional regulatory reports, which raised our compliance costs."}
+{"passage_id": "RG09-B-I", "split": "test", "source_text": "We incurred higher compliance expenses because new credit-rating rules required additional regulatory reports."}
+{"passage_id": "RG10-A-D", "split": "test", "source_text": "Revised regulations changed the resources needed to review proposed ratings and raised our compliance costs."}
+{"passage_id": "RG10-A-I", "split": "test", "source_text": "Our compliance expenses increased because revised rules altered the resources required to review proposed credit ratings."}
+{"passage_id": "RG10-B-D", "split": "test", "source_text": "Changes to the resources required for proposed-rating reviews under the revised regulations lowered our compliance costs."}
+{"passage_id": "RG10-B-I", "split": "test", "source_text": "We incurred lower compliance costs because new rules changed the resources needed to review proposed ratings."}
+{"passage_id": "RG11-A-D", "split": "test", "source_text": "New credit-rating rules required additional regulatory disclosures, raising our compliance costs for issuing ratings."}
+{"passage_id": "RG11-A-I", "split": "test", "source_text": "Our cost of complying with the rules when issuing ratings rose because the new regulations imposed additional disclosure requirements."}
+{"passage_id": "RG11-B-D", "split": "test", "source_text": "New credit-rating rules required an extra review before a rating could be issued, increasing our compliance costs."}
+{"passage_id": "RG11-B-I", "split": "test", "source_text": "The compliance cost of issuing ratings went up because revised regulations required an extra review before issuance."}
+{"passage_id": "RG12-A-D", "split": "test", "source_text": "New rules required us to revise our rating procedures, causing higher compliance costs only during implementation."}
+{"passage_id": "RG12-A-I", "split": "test", "source_text": "Our compliance expenses rose only while we were implementing the rating procedure changes required by the new rules."}
+{"passage_id": "RG12-B-D", "split": "test", "source_text": "To comply with new rules, we revised our rating procedures, which raised compliance costs during implementation and afterward."}
+{"passage_id": "RG12-B-I", "split": "test", "source_text": "Our compliance costs rose during implementation and stayed higher afterward because new rules required us to revise our rating procedures."}
+{"passage_id": "RG13-A-D", "split": "test", "source_text": "A court challenge to one of our credit ratings drew adverse publicity that could damage our reputation."}
+{"passage_id": "RG13-A-I", "split": "test", "source_text": "Our reputation may suffer because litigation contesting one of our ratings attracted negative publicity."}
+{"passage_id": "RG13-B-D", "split": "test", "source_text": "A court challenge to one of our ratings drew unfavorable coverage and damaged our reputation."}
+{"passage_id": "RG13-B-I", "split": "test", "source_text": "Our reputation suffered because a lawsuit challenging one of our ratings generated adverse publicity."}
+{"passage_id": "RG14-A-D", "split": "test", "source_text": "As the credit-rating lawsuit progressed, we reassessed and increased our estimate of the related legal liability."}
+{"passage_id": "RG14-A-I", "split": "test", "source_text": "Our estimate of the liability tied to the ratings case went up when we reassessed it as the lawsuit progressed."}
+{"passage_id": "RG14-B-D", "split": "test", "source_text": "As the lawsuit concerning a rating progressed, we revised our estimate of the associated legal liability downward."}
+{"passage_id": "RG14-B-I", "split": "test", "source_text": "Our estimated liability for the rating case declined following a reassessment as the lawsuit advanced."}
+{"passage_id": "RG15-A-D", "split": "test", "source_text": "Defending a lawsuit over one of our credit ratings placed additional demands on our resources, mainly through fees for outside counsel."}
+{"passage_id": "RG15-A-I", "split": "test", "source_text": "We needed more resources, primarily to cover fees for outside counsel, to defend one of our ratings in court."}
+{"passage_id": "RG15-B-D", "split": "test", "source_text": "The defense of a lawsuit over one of our ratings took additional resources, primarily through the time it required of our managers."}
+{"passage_id": "RG15-B-I", "split": "test", "source_text": "We needed more resources to defend one of our ratings in court, chiefly because of the time our managers spent on the case."}
+{"passage_id": "RG16-A-D", "split": "test", "source_text": "Claims challenging our credit ratings increased our exposure to potential liability, with the increase limited to one jurisdiction."}
+{"passage_id": "RG16-A-I", "split": "test", "source_text": "Our exposure to potential liability increased in just one jurisdiction as a result of legal claims challenging our credit ratings."}
+{"passage_id": "RG16-B-D", "split": "test", "source_text": "Claims over our credit ratings raised our exposure to potential liability in multiple jurisdictions."}
+{"passage_id": "RG16-B-I", "split": "test", "source_text": "Our exposure to potential liability increased across multiple jurisdictions because of legal claims challenging our credit ratings."}
+{"passage_id": "RG17-A-D", "split": "test", "source_text": "Wider credit spreads led corporate issuers to postpone bond offerings that we had been engaged to rate. The delays could defer receipt of the related rating fees, payable at issuance, until the following quarter."}
+{"passage_id": "RG17-A-I", "split": "test", "source_text": "Receipt of the rating fees due at issuance could be deferred until the following quarter because wider credit spreads led corporate issuers to postpone bond offerings that we had been engaged to rate."}
+{"passage_id": "RG17-B-D", "split": "test", "source_text": "Wider credit spreads led corporate issuers to postpone bond offerings that we had been engaged to rate. The delays deferred receipt of the related rating fees, payable at issuance, until the following quarter."}
+{"passage_id": "RG17-B-I", "split": "test", "source_text": "Receipt of the rating fees due at issuance was deferred until the following quarter because wider credit spreads led corporate issuers to postpone bond offerings that we had been engaged to rate."}
