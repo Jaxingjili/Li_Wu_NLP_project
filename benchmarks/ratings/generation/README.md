@@ -29,3 +29,27 @@ PYTHONPATH=src python3 -m risk_disclosure.rewrites --passages benchmarks/ratings
 ```
 
 Stage 3 sends the prepared requests to Azure after the deployment resolves to the recorded model version. The request cap is 512 output tokens for each condition and response storage is disabled. Stage 2 used a read-only metadata lookup and built the messages locally.
+
+## Stage 3 results
+
+The [shared result JSONL](results.jsonl) contains the completed model text, condition, passage ID, request checksum and token usage. The [run summary](run_summary.json) records the condition counts and checksums. Azure returned the deployment name in responses. The runner independently checked the version using Azure's model lookup before and after generation.
+
+The local run log retains provider response IDs and run configuration. The shared JSONL contains the generated text for subsequent scoring. Factual and order judgments happen in Stage 4.
+
+Verify a downloaded result set and its match to the frozen requests:
+
+```sh
+PYTHONPATH=src python3 benchmarks/ratings/generation/verify.py \
+  --results benchmarks/ratings/generation/results.jsonl
+```
+
+The formal runner accepts the existing Azure environment settings and checkpoints every completed response:
+
+```sh
+PYTHONPATH=src python3 -m risk_disclosure.azure_rewrites \
+  --bundle benchmarks/ratings/generation \
+  --output outputs/ratings_formal_azure.jsonl \
+  --share-output outputs/ratings_formal_shared.jsonl
+```
+
+Use the same local output path to resume. The runner matches existing checkpoints by request key, checksum and configuration. When an attempt has an uncertain outcome, the runner records it beside the log and pauses before resubmission.

@@ -1,5 +1,6 @@
-"""Verify the frozen generation inputs locally without contacting Azure."""
+"""Verify frozen generation requests and optional Azure results locally."""
 
+import argparse
 import hashlib
 import json
 from collections import Counter
@@ -18,7 +19,27 @@ def check(ok, message):
         raise ValueError(message)
 
 
-def verify_snapshot():
+def verify_results(path, requests, azure):
+    rows = list(rewrites.read_jsonl(path))
+    expected = {rewrites.request_key(request): request for request in requests}
+    fields = {"passage_id", "split", "condition", "status", "generated_text",
+              "azure_model", "usage", "request_sha256"}
+    models = {azure["deployment"], azure["model_id"]}
+    check(Counter(rewrites.request_key(row) for row in rows) == Counter(expected.keys()),
+          "Results must match every frozen request exactly once")
+    for row in rows:
+        key = rewrites.request_key(row)
+        request = expected[key]
+        check(set(row) == fields and row["status"] == "ok" and row["split"] == request["split"],
+              f"{key}: unexpected result fields, status, or split")
+        check(row["request_sha256"] == rewrites.request_digest(request), f"{key}: request hash mismatch")
+        check(row["azure_model"] in models, f"{key}: model differs from the frozen deployment")
+        check(isinstance(row["generated_text"], str) and row["generated_text"].strip(),
+              f"{key}: empty result")
+    print("Verified one nonempty Azure response for each of the 192 frozen requests.")
+
+
+def verify_snapshot(results=None):
     config = json.loads((BUNDLE / "run_config.json").read_text(encoding="utf-8"))
     manifest = json.loads((BENCHMARK / "manifest.json").read_text(encoding="utf-8"))
     input_path = BENCHMARK / "passages.jsonl"
@@ -56,10 +77,14 @@ def verify_snapshot():
               f"{passage_id} {condition}: prompt, input, or reference mismatch")
 
     print("Verified 192 requests (64 W0, 64 W1, 64 H), exact messages and frozen file hashes.")
+    if results is not None:
+        verify_results(results, requests, config["azure"])
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results", type=Path, help="Optional shared Azure result JSONL")
     try:
-        verify_snapshot()
+        verify_snapshot(parser.parse_args().results)
     except (KeyError, OSError, ValueError) as error:
         raise SystemExit(f"Generation verification failed: {error}") from None
