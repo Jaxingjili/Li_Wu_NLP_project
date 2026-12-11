@@ -2,6 +2,8 @@
 
 **Stage 1 completed.** The formal input snapshot contains 16 scenarios, 32 fact cards and 64 English passages. The scenarios use hypothetical facts grounded in S&P Global's FY2024 Item 1A ratings-risk disclosures. Conditions, events and outcomes in the synthetic passages are experimental inputs.
 
+See the [Stage 2 generation setup](generation/README.md) for the frozen Azure requests and run settings.
+
 ## What changed
 
 - Reserved RG01 for the completed pilot. The formal set contains RG02 through RG17, with four groups per ratings-risk theme.
