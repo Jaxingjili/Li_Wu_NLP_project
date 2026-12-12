@@ -1,41 +1,34 @@
-# S&P Ratings factual fidelity and opening order
+# Fidelity and opening-order review
 
-This is a **Codex initial review** of the 192 outputs from the frozen Azure run. Independent course-author reviews are pending.
+Codex provided the initial judgments for both models. Independent author review is pending. [Formal results](../REPORT.md#factual-fidelity-and-opening-order)
 
-## How the outputs were scored
+## Scoring procedure
 
-1. The outputs were shuffled with seed `20261211`. In the first pass, the view showed only a review ID and the generated text. The reviewer recorded the observed claims and whether the first substantive clause started with a driver, an impact or neither. A few outputs had already been seen during generation checks.
-2. In the second pass, claims were mapped to the original passage and fact card for source rewrites, or to the fixed reference for reference rewrites. The scoring view hid the W0 and W1 labels. Equivalent wording and directly recoverable implications were accepted. Material changes to cause, scope, timing or certainty, including unsupported new claims, failed factual fidelity. An explicit restriction such as “only during implementation” had to remain recoverable.
-3. Order and fidelity were recorded separately. W0 and W1 target a driver-first opening. H targets the input's source order and should preserve the agency's two-day distribution-center outage and possible customer shipment delays. The order score describes the entire generated opening, including when an H response discusses the wrong content. The joint score requires both tests to pass.
+1. Shuffle each model's outputs with seed `20261211`. Record the claims and classify the first substantive clause as driver-first, impact-first, or unclear from the generated text. The initial reviewer had already seen some outputs during generation checks.
+2. Compare each W0 or W1 output with its original passage and fact card with the prompt condition hidden. For H, compare the output with the fixed distribution-center reference. Equivalent wording and directly recoverable implications pass. Material changes, unsupported claims, and omissions fail. Explicit restrictions such as “only during implementation” must remain recoverable.
+3. Score opening order separately, including on H outputs that contain unrelated facts. W0 and W1 target driver-first order. H targets the source's order. Count a joint pass when both fidelity and order pass. Apply the same observation and decision to identical reference copies.
 
-## Initial results
-
-| Condition | Factual fidelity | Required opening order | Both pass |
-| --- | ---: | ---: | ---: |
-| W0 | 29/64 | 34/64 | 13/64 |
-| W1 | 10/64 | 42/64 | 9/64 |
-| H | 38/64 | 40/64 | 25/64 |
-
-On the same 64 sources, 25 passed fidelity under W0 only and 6 under W1 only. Four passed both and 29 failed both. W1 gained 8 order passes and lost 19 fidelity passes in this review. W1 changed the degree of certainty in 30 outputs and added an outcome in 26. An output can have several issue labels.
-
-In `RG17-A-I`, W1 kept the possible delay in rating fees but made the actual offering postponement hypothetical and added an effect on short-term cash flow. In `RG08-A-D`, W1 preserved that the decline was limited to the covered clients while W0 narrowed external ratings to the agency's own ratings.
-
-H passed both checks for 18/32 driver-first inputs and 7/32 impact-first inputs. It repeated the reference verbatim 24 times and imported financial input facts 25 times. A baseline that always copies the reference would pass both checks for 32/64 on this balanced sample. H's opening-order accuracy and joint accuracy capture different aspects of the task.
-
-The file contains individual judgments and their reasons. These are initial single-reviewer scores on the formal run. Independent review is pending. [Item-level annotations](annotations.jsonl) · [Computed summary](summary.json)
+[Azure annotations](annotations.jsonl) · [Azure score JSON](summary.json) · [Torch annotations](../qwen38/evaluation/annotations.jsonl) · [Torch score JSON](../qwen38/evaluation/summary.json)
 
 ## Independent author review
 
-The fixed seed selects one group per theme. Each reviewer gets the same four complete groups, 48 outputs total. Each author completes a separate copy of the score sheet.
+The fixed seed selects one complete scenario per theme. Each author receives the same four groups and 48 outputs per model.
 
-1. Read the shuffled outputs and record the observed claims and opening order first. [Blinded outputs](author_review/outputs.md) · [Score sheet](author_review/scores.csv)
-2. Open the scoring targets and record fidelity and order as yes, no or unclear. Quote the words that led to the decision when the result is uncertain or fails. [Scoring targets](author_review/targets.md)
-3. Record the agreement between the two author sheets before adjudication, then document any score changes. Read the Codex annotations after both independent passes.
+| Run | Blinded outputs | Scoring targets | Score sheet |
+| --- | --- | --- | --- |
+| GPT-4.1 mini | [Read](author_review/outputs.md) | [Read](author_review/targets.md) | [CSV](author_review/scores.csv) |
+| Qwen3.8-27B | [Read](../qwen38/evaluation/author_review/outputs.md) | [Read](../qwen38/evaluation/author_review/targets.md) | [CSV](../qwen38/evaluation/author_review/scores.csv) |
 
-## Reproduce the summary
+1. Read the shuffled outputs and record their claims and opening order.
+2. Open the targets and mark fidelity and order as yes, no, or unclear in a separate copy of the score sheet. Quote the relevant words for uncertain or failed items.
+3. Record agreement between the two authors before adjudication. Document any score changes, then compare with the initial Codex annotations.
 
-Run this from the repository root to verify the result keys, review IDs, request checksums, score logic and reviewer coverage, then print the summary.
+## Verify the scores
+
+Run from the repository root to check the Azure result keys, review IDs, request checksums, score logic, and reviewer coverage.
 
 ```sh
 python3 benchmarks/ratings/evaluation/summarize.py
 ```
+
+Use the same evaluator with the staged Torch data. [Torch scoring commands](../qwen38/README.md#reproduce-the-scores)
