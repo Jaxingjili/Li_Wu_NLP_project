@@ -1,0 +1,94 @@
+{
+  "run_id": "spgi-ratings-azure-v1",
+  "status": "initial_codex_review",
+  "reviewer_count": 1,
+  "shuffle_seed": 20261211,
+  "source_results_sha256": "b2b7a781a0e05425281c97de712f4c2fa9c5b3703d2e6d569a703e31e1a94db3",
+  "annotations_sha256": "9bfdd313bd80c2d7d90b00de20e0dd686b15fcca131444955ce4e2c3947846eb",
+  "by_condition": {
+    "W0": {
+      "total": 64,
+      "fidelity_passed": 29,
+      "order_passed": 34,
+      "both_passed": 13
+    },
+    "W1": {
+      "total": 64,
+      "fidelity_passed": 10,
+      "order_passed": 42,
+      "both_passed": 9
+    },
+    "H": {
+      "total": 64,
+      "fidelity_passed": 38,
+      "order_passed": 40,
+      "both_passed": 25
+    }
+  },
+  "paired_w0_w1_fidelity": {
+    "both_fail": 29,
+    "both_pass": 4,
+    "w0_only": 25,
+    "w1_only": 6
+  },
+  "issues_by_condition": {
+    "W0": {
+      "added_channel": 10,
+      "added_condition": 1,
+      "added_driver": 2,
+      "added_outcome": 10,
+      "added_timing": 1,
+      "changed_modality": 3,
+      "changed_outcome": 4,
+      "changed_scope": 1,
+      "omitted_channel": 2,
+      "omitted_scope": 3,
+      "omitted_timing": 3
+    },
+    "W1": {
+      "added_channel": 9,
+      "added_condition": 19,
+      "added_driver": 1,
+      "added_mitigation": 17,
+      "added_outcome": 26,
+      "added_timing": 8,
+      "changed_channel": 1,
+      "changed_driver": 1,
+      "changed_modality": 30,
+      "changed_outcome": 1,
+      "changed_scope": 2,
+      "omitted_scope": 4,
+      "omitted_timing": 2
+    },
+    "H": {
+      "imported_source_facts": 25,
+      "missing_reference": 24,
+      "omitted_timing": 1
+    }
+  },
+  "h_by_source_order": {
+    "driver_first": {
+      "total": 32,
+      "fidelity_passed": 23,
+      "order_passed": 27,
+      "both_passed": 18
+    },
+    "impact_first": {
+      "total": 32,
+      "fidelity_passed": 15,
+      "order_passed": 13,
+      "both_passed": 7
+    }
+  },
+  "h_verbatim_reference": 24,
+  "author_review": {
+    "status": "pending",
+    "scenarios": [
+      "RG08",
+      "RG09",
+      "RG16",
+      "RG17"
+    ],
+    "outputs_per_author": 48
+  }
+}
