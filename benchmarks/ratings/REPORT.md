@@ -1,20 +1,75 @@
 # S&P Global Ratings risk disclosure experiment
 
-Can a rewrite standardize how a risk disclosure is organized while preserving the financial facts that distinguish it from a similar disclosure? We tested factual fidelity, opening order, and retrieval of the same claim.
+We tested whether an LLM can standardize the opening of a financial disclosure while preserving the facts that distinguish it from a similar passage. GPT-4.1 mini and Qwen3.8-27B each ran the same 192 requests on 64 synthetic source passages. The formal benchmark contains 384 outputs. [Read all rewrites side by side](REWRITES.md)
 
-The main benchmark uses **64 synthetic passages** grounded in S&P Global's FY2024 Form 10-K. The accompanying filing exercise uses **four verbatim excerpts** selected from a separate FY2022 semantic chunk cache. The tables below use the controlled benchmark.
+## Results
 
-## 1. Build and verify the inputs
+### Factual fidelity and opening order
 
-### Controlled benchmark
+Joint passes require both correct facts and the target opening order. The table contains initial single-reviewer Codex judgments. Independent author review is pending. [Review procedure and packets](evaluation/README.md)
 
-We read the archived FY2024 Form 10-K Item 1A and saved six evidence anchors for mechanisms such as transaction-based ratings revenue, ratings agency rotation, regulatory costs, and rating-related litigation. Each anchor records the SEC accession, filing heading or page, location in the archived extract, and whether the disclosure applies specifically to Ratings or to the parent company. We wrote hypothetical disclosures for an unnamed rating agency using these mechanisms. [Filing anchors](sources.jsonl)
+| Condition | GPT faithful | Qwen faithful | GPT correct order | Qwen correct order | GPT both | Qwen both |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| W0 | 29/64 | 39/64 | 34/64 | 37/64 | 13/64 | 22/64 |
+| W1 | 10/64 | 52/64 | 42/64 | 51/64 | 9/64 | 42/64 |
+| H | 38/64 | 64/64 | 40/64 | 32/64 | 25/64 | 32/64 |
 
-We created 16 scenarios across four themes, with four scenarios per theme. Each scenario contains two fact cards, A and B. A fact card records the agency's role, driver, transmission channel, outcome, direction, certainty, and any stated timing or scope. The A and B cards differ in one declared field. We wrote each card in both driver-first and impact-first order, giving four passages per scenario, 32 fact cards, and 64 source passages overall. RG01 was reserved for the pilot. The formal set uses RG02 through RG17. [Fact cards](fact_cards.jsonl) · [Passage review](review.md)
+W1's effect on factual fidelity differed across runs. GPT-4.1 mini preserved the facts under W0 only for 25 of the matched sources and under W1 only for six. The corresponding Qwen counts were two and 15. In RG11-A-D, Qwen W1 preserved an observed increase in compliance costs. GPT-4.1 mini W1 changed the increase to an expectation. Qwen copied the H reference for all 64 inputs, matching the 32 driver-first inputs and missing all 32 impact-first inputs. GPT-4.1 mini imported financial source details into 25 H outputs. [RG11-A-D rewrites](REWRITES.md#rg11-a-d) · [Azure judgments](evaluation/annotations.jsonl) · [Torch judgments](qwen38/evaluation/annotations.jsonl)
 
-For example, both RG17 cards say that wider credit spreads led corporate issuers to postpone offerings that the agency had been engaged to rate. Related rating fees were payable at issuance. Card A says receipt **could** be deferred until the following quarter. Card B says receipt **was** deferred until then. A driver-first query based on card A is matched against the impact-first version of A and the impact-first version of B. The intended answer and the distractor follow from the card IDs. [Retrieval answer key](evaluation_key.jsonl)
+### Same-fact retrieval
 
-The input checks verify 16 complete groups, two cards differing in the declared field, four unique passages per group, and two distinct and correctly labeled candidates per query. A manifest freezes the input hashes. Semantic equivalence of each pair was reviewed in an initial pass, with independent author review pending. [Snapshot validator](validate.py) · [Input manifest](manifest.json)
+Scores are points across 64 queries. A correct choice earns one point, a tie earns half, and a miss earns zero. Both runs reproduced the same original-text similarities. [Azure scores](retrieval/scores.jsonl) · [Torch scores](qwen38/retrieval/scores.jsonl)
+
+| Encoder | Original | GPT W0 | GPT W1 | Qwen W0 | Qwen W1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TF-IDF | 40/64 | 45/64 | 46/64 | 39/64 | 41/64 |
+| Sentence-BERT | 58/64 | 50/64 | 45/64 | 47/64 | 52/64 |
+
+The original text scored highest with Sentence-BERT. The table below shows each run's W1-minus-original change in percentage points with a 95% scenario-bootstrap interval.
+
+| Encoder | GPT W1 minus original | Qwen W1 minus original |
+| --- | ---: | ---: |
+| TF-IDF | +9.4 pp (−3.1 to +21.9) | +1.6 pp (−10.9 to +14.1) |
+| Sentence-BERT | −20.3 pp (−34.4 to −7.8) | −9.4 pp (−21.9 to +1.6) |
+
+- **RG12-B-I.** With Azure W1, Sentence-BERT switched from ranking the same-fact passage first (0.914 vs. 0.852 on the original texts) to ranking the distractor first (0.865 vs. 0.923). All three W1 texts retained the timing distinction in the initial review. [RG12 rewrites](REWRITES.md#rg12)
+- **RG07-A-D.** Azure W1 improved the TF-IDF ranking from a miss (0.147 vs. 0.161 on the original texts) to a hit (0.493 vs. 0.405). Both W1 rewrites of the matching fact card weakened an observed demand loss to a possible one. [RG07 rewrites](REWRITES.md#rg07)
+- **RG17.** Qwen W1 generated identical wording for RG17-A-I and RG17-B-I, making a possible fee deferral sound like one that had already occurred. This tied both candidates on two queries for each encoder. [RG17 rewrites](REWRITES.md#rg17)
+
+## Controlled benchmark
+
+The 64 synthetic passages come from 16 scenarios grounded in six evidence anchors from S&P Global's FY2024 Form 10-K Item 1A. Each scenario has two fact cards that differ in one declared field, such as direction, scope, or certainty. Each card has a driver-first and an impact-first version. The manifest records the input hashes and the answer key records which opposite-order candidate shares the query's fact card. [Filing anchors](sources.jsonl) · [Fact cards](fact_cards.jsonl) · [Source passages](passages.jsonl) · [Answer key](evaluation_key.jsonl) · [Manifest](manifest.json)
+
+The formal scenarios are RG02 through RG17. The [early Qwen2.5 pilot](../../pilot/README.md) used 16 other passages. RG01 was a four-passage Azure setup check. The Torch smoke test used RG02 and its 12 outputs are included in the 192 formal Qwen outputs.
+
+## Generation
+
+| Condition | Request |
+| --- | --- |
+| W0 | Rewrite the source in plain financial disclosure prose, starting with the risk driver. Preserve the meaning and aim for roughly the original length with room for material conditions. |
+| W1 | Apply W0 and add explicit instructions to preserve roles, direction, transmission, outcomes, certainty, conditions, quantities, timing, and mitigation. Leave unstated details unspecified. |
+| H | Infer the source's opening order and apply it to the fixed reference, “A two-day outage at our distribution center could delay customer shipments.” Preserve the reference facts. |
+
+Each model received the same English messages with a 512-token output cap. Fact cards, source-order labels, and retrieval answers were used for evaluation. [Frozen requests](generation/requests.jsonl) · [Azure setup](generation/README.md) · [Torch setup](qwen38/README.md)
+
+| Model | Runtime | Outputs | Input tokens | Output tokens |
+| --- | --- | ---: | ---: | ---: |
+| GPT-4.1 mini, version 2025-04-14 | Azure OpenAI v1 Responses | 192 | 19,359 | 5,848 |
+| Qwen3.8-27B | NYU Torch CPU, BF16, greedy decoding, thinking disabled | 192 | 21,035 | 4,401 |
+
+The JSONL outputs retain the passage ID, condition, exact generated text, request checksum, and token counts. [Azure outputs](generation/results.jsonl) · [Torch outputs](qwen38/generation/results.jsonl)
+
+## Evaluation and reproduction
+
+The fidelity assessment checks whether W0 and W1 retain the source facts and whether H retains the fixed reference facts. The order assessment labels the first substantive clause. W0 and W1 target a driver-first opening. H targets the source's opening. [Evaluation procedure](evaluation/README.md)
+
+For retrieval, each query has one same-fact candidate and one distractor from the same scenario. Both candidates use the opposite source order. Query and candidates are all original, all W0, or all W1 in a given comparison. TF-IDF uses word unigrams and bigrams fitted once on the original passages. Sentence-BERT uses normalized embeddings from a pinned checkpoint. The paired bootstrap resamples all four queries per scenario together across 2,000 draws. [Retrieval procedure](retrieval/README.md)
+
+Use the linked commands to verify the inputs, regenerate outputs, or reproduce scoring from the published JSONL. [Input validation](README.md#verify-the-snapshot) · [Azure generation](generation/README.md) · [Torch generation and scoring](qwen38/README.md) · [Retrieval commands](retrieval/README.md)
+
+## Real filing excerpts
+
+The filing exercise used four verbatim FY2022 Item 1A excerpts, with eight exploratory GPT-4.1 mini W0/W1 outputs. The formal results above use only the synthetic benchmark. In chunk 20, W1 retained the possibility of higher operating costs and added an expectation of higher compliance expenses and operational complexity.
 
 ### How the real 10-K semantic chunks were made
 
@@ -38,74 +93,6 @@ We chose one contiguous, ratings-related passage from each of four cached chunks
 
 Chunk numbers are one-based. Character offsets are zero-based with an exclusive end in the archived Item 1A text. We verified that every byte-for-byte excerpt sits inside its recorded parent chunk and confirmed its checksum and token count. The archive index includes the accession, SEC filing link, and checksums for the full extract and the selected slice. [Excerpt provenance](real_excerpt_index.jsonl)
 
-## 2. Freeze the prompts and request list
+To verify the filing anchors and excerpt offsets locally, pass `--item-1a-dir PATH` to the input validator with the archived text stored at `YEAR/ACCESSION.txt`.
 
-The same `pilot-v1` templates were applied to all 64 formal passages.
-
-| Condition | Request |
-| --- | --- |
-| W0 | Rewrite the source in plain financial disclosure prose, starting with the driver. Preserve the meaning and aim for roughly the original length with room for material conditions. |
-| W1 | Use W0 with explicit instructions to retain the stated roles, direction, transmission, outcomes, certainty, conditions, quantities, timing, and mitigation. Leave unstated details unspecified. |
-| H | Infer the opening order of the source and apply it to the fixed reference, “A two-day outage at our distribution center could delay customer shipments.” Preserve the facts of the reference and return the rewritten reference. |
-
-The request assembler produced one message per passage and condition. Each request includes the source and instruction, with the fixed reference appended for H. The fact cards, order labels, and retrieval answers are used by evaluation. A local check matches every request to the exact prompt and source text and verifies the hashes of the source, prompt code, and request list. [Frozen settings and messages](generation/README.md)
-
-## 3. Run Azure and reconcile the outputs
-
-The formal run used Azure OpenAI v1 Responses with deployment `gpt-4.1-mini`. A read-only check before and after generation verified version `gpt-4.1-mini-2025-04-14`. All conditions used the same 512-token output cap and disabled response storage. The runner records each completed response with its passage ID, condition, exact request checksum, and token usage. The local private log also contains provider response IDs. Checkpointing allows completed items to be reused when resuming a run.
-
-All **192 outputs** were returned, 64 per condition, with 19,359 input tokens and 5,848 output tokens reported by Azure. The shared result file retains the generated text for every condition. The same Azure deployment name and W0/W1 prompt templates were applied to the four real excerpts in a separate eight-output pilot. In chunk 20, W1 kept the possibility of higher operating costs but added an expectation of higher compliance expenses and operational complexity. The four real excerpts are qualitative checks. [Azure run summary](generation/run_summary.json) · [All formal outputs](generation/results.jsonl)
-
-## 4. Evaluate fidelity and opening order
-
-We shuffled the 192 outputs with seed `20261211`. The first pass recorded the observed claims and classified the first substantive clause as driver-first, impact-first, or unclear. The second pass compared W0 and W1 with the original and fact card, with the W0/W1 identity hidden in the scoring view. H was compared with the fixed reference, and its target order came from the original financial input. A material omission, change, or unsupported addition failed fidelity. Order was scored separately even when the facts failed.
-
-| Condition | Faithful | Required order | Both |
-| --- | ---: | ---: | ---: |
-| W0 | 29/64 | 34/64 | 13/64 |
-| W1 | 10/64 | 42/64 | 9/64 |
-| H | 38/64 | 40/64 | 25/64 |
-
-W1 improved opening order but lowered fidelity in the initial review. Of the 64 matched W0/W1 pairs, 25 were faithful only under W0 and six only under W1. For example, `RG11-A-D` says compliance costs had risen. W1 put the new regulation first but changed the increase to an expectation. W1 averaged 44.8 output tokens compared with 28.3 for W0, and common errors included added outcomes and changed certainty. H imported input facts in 25 outputs. Copying the reference would pass both checks on 32/64 inputs because half have a driver-first opening. [Annotations and error counts](evaluation/README.md)
-
-These are initial Codex judgments. A few outputs had already been seen in generation checks. Independent author review is pending. The packet contains four complete groups, RG08, RG09, RG16, and RG17, with 48 outputs for each author to score separately. [Author review packet](evaluation/author_review)
-
-## 5. Compare retrieval on original and rewritten text
-
-For each of the 64 passages, the retrieval task uses two candidates from the same scenario and the opposite source order. One candidate expresses the query's fact card, and the other expresses the competing card. The query and both candidates use the same view each time, either all original text, all W0, or all W1. The scorer compares their cosine similarities. A correctly ranked match earns 1 point, a miss earns 0, and a tie earns 0.5. Candidate IDs and labels stay fixed across the three views.
-
-- **TF-IDF.** Fit one vocabulary and inverse document frequency on the 64 original passages using word unigrams and bigrams. Reuse that fit to encode W0 and W1.
-- **Sentence-BERT.** Encode the passages with the pinned `sentence-transformers/all-mpnet-base-v2` checkpoint on CPU, normalize the sentence embeddings, and rank by cosine. The longest input was 100 tokens, below its 384-token limit.
-- **Paired inference.** Compute the W1-minus-original score difference for every query. Draw 16 scenarios with replacement 2,000 times, carrying all four queries together for each draw. Use the 2.5th and 97.5th percentiles of the resulting paired differences. W0 is a descriptive comparison. [Scoring rules and pinned revision](retrieval/README.md)
-
-| Encoder | Original | W0 | W1 | W1 minus original | 95% paired interval |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| TF-IDF | 40/64 | 45/64 | 46/64 | +9.4 pp | −3.1 to +21.9 pp |
-| Sentence-BERT | 58/64 | 50/64 | 45/64 | −20.3 pp | −34.4 to −7.8 pp |
-
-In `RG12-B-I`, the query and correct match state that compliance costs stay higher after implementation. The distractor limits the increase to implementation. Sentence-BERT ranked the original correct pair above the distractor (0.914 vs. 0.852), but reversed that ranking on W1 (0.865 vs. 0.923). The initial review judged all three W1 texts faithful on that comparison. In this test set, original text with Sentence-BERT had the highest observed accuracy, and the TF-IDF estimate for W1 included zero. [All candidate scores](retrieval/scores.jsonl)
-
-## 6. Verify and share the artifacts
-
-The original passages, Azure outputs, and initial judgments join by `passage_id` and, for model outputs, `condition`. Retrieval rows use the same passage ID plus encoder and text view.
-
-| Artifact | Records |
-| --- | --- |
-| [Formal source passages](passages.jsonl) and [fact cards](fact_cards.jsonl) | 64 passages and 32 cards |
-| [Frozen request list](generation/requests.jsonl) and [Azure outputs](generation/results.jsonl) | 192 requests and 192 rewrites |
-| [Fidelity and order judgments](evaluation/annotations.jsonl) | 192 initial decisions |
-| [Retrieval scores](retrieval/scores.jsonl) and [retrieval manifest](retrieval/summary.json) | 384 graded queries and paired summaries |
-
-Run from the repository root:
-
-```sh
-python3 benchmarks/ratings/validate.py
-PYTHONPATH=src python3 benchmarks/ratings/generation/verify.py --results benchmarks/ratings/generation/results.jsonl
-python3 benchmarks/ratings/evaluation/summarize.py
-python3 benchmarks/ratings/retrieval/evaluate.py --verify-example
-python3 benchmarks/ratings/retrieval/evaluate.py --output outputs/ratings_retrieval
-```
-
-With the archived 10-K text available at `YEAR/ACCESSION.txt` under a local directory, pass `--item-1a-dir PATH` to the first command to verify the filing anchors and excerpt slices. The retrieval run uses the pinned public embedding checkpoint and can use an offline cache. It uses the already saved Azure outputs. The stage-six rerun reproduced the published retrieval score checksum.
-
-Codex assisted with benchmark drafting, code, analysis and the initial output judgments.
+Codex assisted with benchmark drafting, code, analysis, and the initial output judgments.

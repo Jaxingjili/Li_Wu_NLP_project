@@ -4,7 +4,7 @@ Browse 64 source passages and all 384 outputs from the two formal runs. Each pas
 
 W0 and W1 rewrite the source. H applies the source’s opening order to the fixed reference about a two-day distribution-center outage and a possible shipment delay.
 
-[Results summary](COMPARISON.md) · [GPT‑4.1 mini JSONL](generation/results.jsonl) · [Qwen3.8‑27B JSONL](qwen38/generation/results.jsonl)
+[Results summary](REPORT.md#results) · [GPT‑4.1 mini JSONL](generation/results.jsonl) · [Qwen3.8‑27B JSONL](qwen38/generation/results.jsonl)
 
 ## Scenarios
 
