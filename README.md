@@ -2,14 +2,14 @@
 
 The first rewrite pilot is available. [Pilot workflow and results](pilot/README.md)
 
-The formal S&P Ratings benchmark includes Azure rewrites, an initial fidelity and order review, and same-fact retrieval results. [Experiment summary](benchmarks/ratings/REPORT.md) · [Benchmark files](benchmarks/ratings/README.md)
+The formal S&P Ratings benchmark compares GPT‑4.1 mini on Azure and Qwen3.8‑27B on NYU Torch. [Side-by-side results](benchmarks/ratings/COMPARISON.md) · [All 384 rewrites](benchmarks/ratings/REWRITES.md) · [Benchmark files](benchmarks/ratings/README.md)
 
 This NLP course project studies what companies disclose in 10-K risk factors and how they draft those disclosures. Moving a natural-gas price increase from the beginning of a sentence to the end can preserve the claim. Changing a contract’s price reset from 90 days to 30 days changes the exposure.
 
 ## Experimental workflow
 
 1. Write matched examples with controlled facts and drafting order.
-2. Use Azure API calls to standardize the writing or transfer a passage’s drafting order to a fixed reference passage.
+2. Use GPT‑4.1 mini and Qwen3.8‑27B to standardize the writing or transfer the opening order to a fixed reference passage.
 3. Compare the original passages and rewrites using human judgments, TF–IDF, and Sentence-BERT.
 
 ## Data and handoffs

@@ -2,7 +2,9 @@
 
 The formal input snapshot contains 16 scenarios, 32 fact cards and 64 English passages. The scenarios use hypothetical facts grounded in S&P Global's FY2024 Item 1A ratings-risk disclosures. Conditions, events and outcomes in the synthetic passages are experimental inputs.
 
-See the [formal experiment summary](REPORT.md) for the combined results, case studies and reproduction commands.
+Compare the two formal runs and browse the generated text by original passage. [GPT‑4.1 mini vs. Qwen3.8‑27B](COMPARISON.md) · [All 384 rewrites](REWRITES.md)
+
+See the [Azure experiment report](REPORT.md) for case studies and reproduction commands.
 
 See the [Stage 2 generation setup](generation/README.md) for the frozen Azure requests and run settings.
 
