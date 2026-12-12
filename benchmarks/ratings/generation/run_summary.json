@@ -1,0 +1,38 @@
+{
+  "run_id": "spgi-ratings-azure-v1",
+  "azure_deployment": "gpt-4.1-mini",
+  "azure_version_verified_before_and_after": "gpt-4.1-mini-2025-04-14",
+  "response_model_counts": {
+    "gpt-4.1-mini": 192
+  },
+  "completed": 192,
+  "completed_by_condition": {
+    "H": 64,
+    "W0": 64,
+    "W1": 64
+  },
+  "usage_by_condition": {
+    "H": {
+      "input_tokens": 6389,
+      "output_tokens": 1167,
+      "total_tokens": 7556
+    },
+    "W0": {
+      "input_tokens": 4789,
+      "output_tokens": 1813,
+      "total_tokens": 6602
+    },
+    "W1": {
+      "input_tokens": 8181,
+      "output_tokens": 2868,
+      "total_tokens": 11049
+    }
+  },
+  "usage_total": {
+    "input_tokens": 19359,
+    "output_tokens": 5848,
+    "total_tokens": 25207
+  },
+  "requests_sha256": "d27b8634c95ce6e91628a2db0b2fdeb5ecf8d2fadca58174f22d1ca2bf99e32c",
+  "results_sha256": "b2b7a781a0e05425281c97de712f4c2fa9c5b3703d2e6d569a703e31e1a94db3"
+}

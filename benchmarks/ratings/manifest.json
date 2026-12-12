@@ -1,0 +1,39 @@
+{
+  "snapshot": "spgi-ratings-formal-v1",
+  "scenario_ids": [
+    "RG02",
+    "RG03",
+    "RG04",
+    "RG05",
+    "RG06",
+    "RG07",
+    "RG08",
+    "RG09",
+    "RG10",
+    "RG11",
+    "RG12",
+    "RG13",
+    "RG14",
+    "RG15",
+    "RG16",
+    "RG17"
+  ],
+  "pilot_excluded": [
+    "RG01"
+  ],
+  "replacement_scenario": "RG17",
+  "counts": {
+    "scenarios": 16,
+    "fact_cards": 32,
+    "formal_passages": 64,
+    "retrieval_queries": 64,
+    "real_case_study_excerpts": 4
+  },
+  "files_sha256": {
+    "evaluation_key.jsonl": "4df7fc99581f2c67cb39ce85d1bdac184601a885af02c304af0c16cc05be3898",
+    "fact_cards.jsonl": "30ddc431469b91566e007c061de6821044efb9fd66f7805172baa0b6d2f9a426",
+    "passages.jsonl": "f88883056a1b2ddc63254e84d8b07ad409f17cfa8b6768b062a17e58f1ae66e9",
+    "real_excerpt_index.jsonl": "278a309579125af1aca027a20478f0984d86b133bb708a6f2d64c88b1e5e84cd",
+    "sources.jsonl": "b8ea0b9f8d96286bb674fc2ac14a0239d23a5d02e55548d77ed5a347d07bf300"
+  }
+}

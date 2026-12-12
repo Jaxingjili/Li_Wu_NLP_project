@@ -1,0 +1,21 @@
+{
+  "run_id": "spgi-ratings-torch-qwen38-v1",
+  "results_sha256": "4fc94baf64a37204a7416322e72e5460427112682ea831d00329e156bf3f2643",
+  "n_rows": 192,
+  "status": "completed",
+  "condition_counts": {
+    "H": 64,
+    "W0": 64,
+    "W1": 64
+  },
+  "input_tokens": 21035,
+  "output_tokens": 4401,
+  "slurm": {
+    "cluster": "NYU Torch",
+    "partition": "cpu_short",
+    "pilot_job": 26354764,
+    "full_job": 26355069,
+    "pilot_elapsed": "00:02:53",
+    "full_elapsed": "00:30:46"
+  }
+}
