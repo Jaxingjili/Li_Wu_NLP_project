@@ -39,3 +39,26 @@ sbatch --account="<torch-account>" --partition=h200_public --gres=gpu:1 \
 Use the same hardware type and software environment for a resumed run. Each
 output includes the passage ID, generation condition, request hash, text,
 output status, token counts, and model settings.
+
+## CPU run
+
+The public H200 queue had no near-term slot. The CPU pilot used the same
+checkpoint, BF16 weights, prompts, and greedy decoding. The cached snapshot
+was 55.6 GB. CPU jobs used 16 threads, 84 GB of Slurm memory, and an AVX-512
+host with native BF16 instructions. Keep CPU and GPU checkpoints in separate
+run directories.
+
+```sh
+pilot=$(sbatch --parsable --account="<torch-account>" --partition=cpu_short \
+  --time=00:35:00 --cpus-per-task=16 --mem=84G torch_cpu.sh pilot)
+sbatch --account="<torch-account>" --partition=cpu_short --time=01:15:00 \
+  --cpus-per-task=16 --mem=84G --dependency="afterok:${pilot%%;*}" \
+  --kill-on-invalid-dep=yes torch_cpu.sh full
+```
+
+Slurm job 26354764 completed the RG02 pilot with four successful outputs per
+condition. Job 26355069 resumes that checkpoint. In the pilot, W1 attributed
+increased refinancing to volatile interest rates in RG02-A-D. The source
+described the rise in rating assignments during volatility and left the
+effect of volatility on refinancing unspecified. All four pilot H outputs
+copied the reference verbatim.

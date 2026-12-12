@@ -38,7 +38,7 @@ def prepare():
     print(f"Verified non-thinking template and pinned snapshot: {snapshot}", flush=True)
 
 
-def generate(output, pilot_only, batch_size):
+def generate(output, pilot_only, batch_size, device):
     import torch
     import transformers
     from huggingface_hub import snapshot_download
@@ -46,8 +46,15 @@ def generate(output, pilot_only, batch_size):
 
     requests, frozen = freeze_inputs()
     selected = [r for r in requests if not pilot_only or r["passage_id"].startswith(PILOT_PREFIX)]
-    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
-        raise RuntimeError("A BF16-capable CUDA GPU is required.")
+    if device == "cuda":
+        if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
+            raise RuntimeError("A BF16-capable CUDA GPU is required.")
+        target = "cuda:0"
+        hardware = {"gpu": torch.cuda.get_device_name(0)}
+    else:
+        target = "cpu"
+        hardware = {"device": "cpu", "cpu_threads": torch.get_num_threads(),
+                    "cpu_capability": torch.backends.cpu.get_cpu_capability()}
     config = {
         "model": MODEL,
         "model_revision": REVISION,
@@ -58,7 +65,7 @@ def generate(output, pilot_only, batch_size):
         "decoding": "greedy",
         "batch_size": batch_size,
         "max_new_tokens": OUTPUT_LIMIT,
-        "gpu": torch.cuda.get_device_name(0),
+        **hardware,
         "torch_version": str(torch.__version__),
         "transformers_version": transformers.__version__,
     }
@@ -71,9 +78,10 @@ def generate(output, pilot_only, batch_size):
     tokenizer = AutoTokenizer.from_pretrained(
         snapshot, local_files_only=True, trust_remote_code=False, padding_side="left",
     )
+    print(f"Loading {MODEL} on {target} (BF16)", flush=True)
     model = Qwen3_5ForConditionalGeneration.from_pretrained(
         snapshot, local_files_only=True, trust_remote_code=False,
-        dtype=torch.bfloat16, device_map={"": "cuda:0"},
+        dtype=torch.bfloat16, device_map={"": target},
     ).eval()
     eos = model.generation_config.eos_token_id
     stop_ids = {eos} if isinstance(eos, int) else set(eos or [])
@@ -91,7 +99,7 @@ def generate(output, pilot_only, batch_size):
             )
             for r in batch
         ]
-        inputs = tokenizer(prompts, padding=True, add_special_tokens=False, return_tensors="pt").to("cuda:0")
+        inputs = tokenizer(prompts, padding=True, add_special_tokens=False, return_tensors="pt").to(target)
         input_lengths = inputs["attention_mask"].sum(dim=1).tolist()
         width = inputs["input_ids"].shape[1]
         with torch.inference_mode():
@@ -131,6 +139,7 @@ def main():
     parser.add_argument("phase", choices=("verify", "prepare", "pilot", "full"))
     parser.add_argument("--output", type=Path, default=Path("results.jsonl"))
     parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     args = parser.parse_args()
     if args.batch_size < 1:
         parser.error("batch size must be positive")
@@ -143,7 +152,7 @@ def main():
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.with_suffix(".lock").open("a", encoding="utf-8") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            generate(args.output, args.phase == "pilot", args.batch_size)
+            generate(args.output, args.phase == "pilot", args.batch_size, args.device)
 
 
 if __name__ == "__main__":
