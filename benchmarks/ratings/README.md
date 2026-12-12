@@ -1,6 +1,8 @@
 # S&P Ratings rewrite benchmark
 
-**Stage 1 completed.** The formal input snapshot contains 16 scenarios, 32 fact cards and 64 English passages. The scenarios use hypothetical facts grounded in S&P Global's FY2024 Item 1A ratings-risk disclosures. Conditions, events and outcomes in the synthetic passages are experimental inputs.
+The formal input snapshot contains 16 scenarios, 32 fact cards and 64 English passages. The scenarios use hypothetical facts grounded in S&P Global's FY2024 Item 1A ratings-risk disclosures. Conditions, events and outcomes in the synthetic passages are experimental inputs.
+
+See the [formal experiment summary](REPORT.md) for the combined results, case studies and reproduction commands.
 
 See the [Stage 2 generation setup](generation/README.md) for the frozen Azure requests and run settings.
 
