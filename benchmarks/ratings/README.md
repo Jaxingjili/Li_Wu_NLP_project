@@ -6,6 +6,8 @@ See the [Stage 2 generation setup](generation/README.md) for the frozen Azure re
 
 See the [Stage 4 fidelity and opening-order review](evaluation/README.md) for the initial scores and the independent review packet.
 
+See the [Stage 5 retrieval results](retrieval/README.md) for the same-fact comparison using TF-IDF and Sentence-BERT.
+
 ## What changed
 
 - Reserved RG01 for the completed pilot. The formal set contains RG02 through RG17, with four groups per ratings-risk theme.
