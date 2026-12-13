@@ -4,6 +4,8 @@ The 16-passage Qwen2.5 pilot tested the rewrite workflow before the formal bench
 
 The formal S&P Ratings benchmark compares GPT‑4.1 mini on Azure and Qwen3.8‑27B on NYU Torch. [Formal experiment report](benchmarks/ratings/REPORT.md) · [All 384 rewrites](benchmarks/ratings/REWRITES.md) · [Benchmark files](benchmarks/ratings/README.md)
 
+The expanded benchmark covers 64 scenarios and 256 source passages. [Expanded results and reproduction steps](benchmarks/ratings/expansion/REPORT_CN.md)
+
 This NLP course project studies what companies disclose in 10-K risk factors and how they draft those disclosures. Moving a natural-gas price increase from the beginning of a sentence to the end can preserve the claim. Changing a contract’s price reset from 90 days to 30 days changes the exposure.
 
 ## Experimental workflow

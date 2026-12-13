@@ -4,6 +4,8 @@ The formal input snapshot contains 16 scenarios, 32 fact cards and 64 English pa
 
 Compare the two formal runs and browse the generated text by original passage. [GPT‑4.1 mini vs. Qwen3.8‑27B](REPORT.md#results) · [All 384 rewrites](REWRITES.md)
 
+The 64-scenario expansion reuses the original 16 scenarios and adds 48. [Expanded benchmark results](expansion/REPORT_CN.md)
+
 See the [Azure generation setup](generation/README.md) for the frozen Azure requests and run settings.
 
 See the [Fidelity and opening-order review](evaluation/README.md) for the initial scores and the independent review packet.

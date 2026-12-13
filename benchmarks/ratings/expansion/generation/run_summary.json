@@ -1,0 +1,16 @@
+{
+  "engine": "azure",
+  "original_requests": 192,
+  "new_requests": 576,
+  "total": 768,
+  "results_sha256": "c01e30aa089de4fe4f93fffb6dafa5db95291048d6b82b5f784357eeef2f8870",
+  "new_token_usage": {
+    "input_tokens": 60381,
+    "output_tokens": 19590
+  },
+  "verbatim_h_reference_copies": {
+    "original": 24,
+    "additions": 79
+  },
+  "qwen_run_config": null
+}
