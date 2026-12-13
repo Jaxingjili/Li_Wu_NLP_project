@@ -1,0 +1,23 @@
+{
+  "run_id": "spgi-ratings-formal-v2-additions",
+  "input_snapshot": "spgi-ratings-formal-v2-additions",
+  "input_sha256": "396a8bfeb3b1fe40c08d2806d86c94221af1d9dec24584b2996dc20b3316f9fb",
+  "prompt_version": "pilot-v1",
+  "prompt_source_sha256": "5b07e6aac20da074ca661be523a4396a8653368520b454eaaae89f56c76a2519",
+  "requests_sha256": "d036fef78021d84c055c4397cfde331520011f80c7ddce6c5e0fca3dabab4507",
+  "counts": {
+    "W0": 192,
+    "W1": 192,
+    "H": 192
+  },
+  "azure": {
+    "deployment": "gpt-4.1-mini",
+    "model_id": "gpt-4.1-mini-2025-04-14",
+    "model_lookup_status": "succeeded",
+    "model_verified_on": "2026-12-11",
+    "api": "Azure OpenAI v1 Responses",
+    "max_output_tokens": 512,
+    "reasoning_effort": null,
+    "store": false
+  }
+}

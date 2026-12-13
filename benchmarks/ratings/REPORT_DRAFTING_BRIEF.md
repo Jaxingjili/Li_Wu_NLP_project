@@ -1,4 +1,6 @@
-# Report drafting brief for LLM rewrites of financial risk disclosures
+# Drafting brief for the original 16-scenario experiment
+
+This brief documents the original 64 passages and the figures based on them. The main report presents the full 256-passage benchmark. [Full experiment report](REPORT.md)
 
 ## 1. What the experiment asks
 
@@ -154,4 +156,4 @@ The left panel plots the two candidate cosines for the worked example in Raw, GP
 4. **Worked example and analysis.** Walk through RG12-B-I with Figure 3. Discuss when rewriting changed the underlying facts, when it preserved them and changed retrieval, and why H needs both fidelity and order scores.
 5. **Limitations and conclusion.** Note the controlled inputs, paired scenarios, preliminary review, and separate exploratory material. The central conclusion is that style standardization, factual fidelity, and same-fact retrieval can move independently. Acknowledge Codex's role in benchmark drafting, code, analysis, and the initial output judgments.
 
-To regenerate the figures from the saved rows, run the three commands in the report's reproduction section with Matplotlib installed. Retrieval can be rerun separately using the saved text and cached encoder. The offline check reproduced all query decisions and aggregate results for both models using temporary copies of the original Git bytes. The small cosine differences were below one millionth. A Windows checkout with CRLF can trip the evaluator's frozen-file checksum check, so preserve the original LF bytes when staging the benchmark for a rerun. [Figure commands](REPORT.md#evaluation-and-reproduction) · [Retrieval commands](retrieval/README.md#reproduce) · [Qwen scoring setup](qwen38/README.md#reproduce-the-scores)
+To regenerate the original-subset figures from the saved rows, install Matplotlib and run `python` on each of `benchmarks/ratings/figures/plot_style_content.py`, `benchmarks/ratings/figures/plot_wording.py`, and `benchmarks/ratings/figures/plot_similarity.py` from the repository root. Retrieval can be rerun separately using the saved text and cached encoder. The offline check reproduced all query decisions and aggregate results for both models using temporary copies of the original Git bytes. The small cosine differences were below one millionth. A Windows checkout with CRLF can trip the evaluator's frozen-file checksum check, so preserve the original LF bytes when staging the benchmark for a rerun. [Original figure scripts](figures/) · [Retrieval commands](retrieval/README.md#reproduce) · [Qwen scoring setup](qwen38/README.md#reproduce-the-scores)

@@ -1,0 +1,267 @@
+{
+  "benchmark_files_sha256": {
+    "passages.jsonl": "9d097af7823fd4c7bb500675ec042b6d791e6d2593a14c812381cdb2117f9ff0",
+    "evaluation_key.jsonl": "35494cb144e6c7de0cbe2a6d950b8b506372e3fbeb286292c259aaa454cfa1cc",
+    "generation/results.jsonl": "740feddd78854c5864525fb05b1f4df994de580392dcd78af4105ea746ad9bb1"
+  },
+  "scores_sha256": "3f5dc231b41cb162d33d934ed9fae4a4ce67ec996092ca57bcb25e99f707004b",
+  "model": {
+    "id": "sentence-transformers/all-mpnet-base-v2",
+    "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "device": "cpu"
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "torch": "2.6.0",
+    "sentence-transformers": "5.4.1",
+    "transformers": "4.57.6"
+  },
+  "tfidf": {
+    "fit_view": "Raw",
+    "word_ngram_range": [
+      1,
+      2
+    ]
+  },
+  "tie_absolute_tolerance": 1e-12,
+  "bootstrap": {
+    "unit": "scenario",
+    "draws": 2000,
+    "seed": 20261211
+  },
+  "encoders": {
+    "TF-IDF": {
+      "views": {
+        "Raw": {
+          "queries": 256,
+          "wins": 184,
+          "ties": 2,
+          "misses": 70,
+          "points": 185.0,
+          "accuracy": 0.72265625
+        },
+        "W0": {
+          "queries": 256,
+          "wins": 172,
+          "ties": 0,
+          "misses": 84,
+          "points": 172.0,
+          "accuracy": 0.671875
+        },
+        "W1": {
+          "queries": 256,
+          "wins": 177,
+          "ties": 2,
+          "misses": 77,
+          "points": 178.0,
+          "accuracy": 0.6953125
+        }
+      },
+      "paired_w1_minus_raw": {
+        "difference": -0.02734375,
+        "bootstrap_percentile_ci_95": [
+          -0.09375,
+          0.03515625
+        ],
+        "query_scores_improved": 32,
+        "query_scores_worsened": 39,
+        "query_scores_unchanged": 185
+      },
+      "scenario_groups": {
+        "original": {
+          "views": {
+            "Raw": {
+              "queries": 64,
+              "wins": 39,
+              "ties": 0,
+              "misses": 25,
+              "points": 39.0,
+              "accuracy": 0.609375
+            },
+            "W0": {
+              "queries": 64,
+              "wins": 39,
+              "ties": 0,
+              "misses": 25,
+              "points": 39.0,
+              "accuracy": 0.609375
+            },
+            "W1": {
+              "queries": 64,
+              "wins": 39,
+              "ties": 2,
+              "misses": 23,
+              "points": 40.0,
+              "accuracy": 0.625
+            }
+          },
+          "paired_w1_minus_raw": {
+            "difference": 0.015625,
+            "bootstrap_percentile_ci_95": [
+              -0.078125,
+              0.09375
+            ],
+            "query_scores_improved": 7,
+            "query_scores_worsened": 6,
+            "query_scores_unchanged": 51
+          }
+        },
+        "expansion": {
+          "views": {
+            "Raw": {
+              "queries": 192,
+              "wins": 145,
+              "ties": 2,
+              "misses": 45,
+              "points": 146.0,
+              "accuracy": 0.7604166666666666
+            },
+            "W0": {
+              "queries": 192,
+              "wins": 133,
+              "ties": 0,
+              "misses": 59,
+              "points": 133.0,
+              "accuracy": 0.6927083333333334
+            },
+            "W1": {
+              "queries": 192,
+              "wins": 138,
+              "ties": 0,
+              "misses": 54,
+              "points": 138.0,
+              "accuracy": 0.71875
+            }
+          },
+          "paired_w1_minus_raw": {
+            "difference": -0.04166666666666663,
+            "bootstrap_percentile_ci_95": [
+              -0.11979166666666667,
+              0.041666666666666664
+            ],
+            "query_scores_improved": 25,
+            "query_scores_worsened": 33,
+            "query_scores_unchanged": 134
+          }
+        }
+      }
+    },
+    "Sentence-BERT": {
+      "views": {
+        "Raw": {
+          "queries": 256,
+          "wins": 212,
+          "ties": 0,
+          "misses": 44,
+          "points": 212.0,
+          "accuracy": 0.828125
+        },
+        "W0": {
+          "queries": 256,
+          "wins": 183,
+          "ties": 0,
+          "misses": 73,
+          "points": 183.0,
+          "accuracy": 0.71484375
+        },
+        "W1": {
+          "queries": 256,
+          "wins": 195,
+          "ties": 2,
+          "misses": 59,
+          "points": 196.0,
+          "accuracy": 0.765625
+        }
+      },
+      "paired_w1_minus_raw": {
+        "difference": -0.0625,
+        "bootstrap_percentile_ci_95": [
+          -0.12109375,
+          -0.00390625
+        ],
+        "query_scores_improved": 20,
+        "query_scores_worsened": 37,
+        "query_scores_unchanged": 199
+      },
+      "scenario_groups": {
+        "original": {
+          "views": {
+            "Raw": {
+              "queries": 64,
+              "wins": 58,
+              "ties": 0,
+              "misses": 6,
+              "points": 58.0,
+              "accuracy": 0.90625
+            },
+            "W0": {
+              "queries": 64,
+              "wins": 47,
+              "ties": 0,
+              "misses": 17,
+              "points": 47.0,
+              "accuracy": 0.734375
+            },
+            "W1": {
+              "queries": 64,
+              "wins": 51,
+              "ties": 2,
+              "misses": 11,
+              "points": 52.0,
+              "accuracy": 0.8125
+            }
+          },
+          "paired_w1_minus_raw": {
+            "difference": -0.09375,
+            "bootstrap_percentile_ci_95": [
+              -0.21875,
+              0.015625
+            ],
+            "query_scores_improved": 3,
+            "query_scores_worsened": 10,
+            "query_scores_unchanged": 51
+          }
+        },
+        "expansion": {
+          "views": {
+            "Raw": {
+              "queries": 192,
+              "wins": 154,
+              "ties": 0,
+              "misses": 38,
+              "points": 154.0,
+              "accuracy": 0.8020833333333334
+            },
+            "W0": {
+              "queries": 192,
+              "wins": 136,
+              "ties": 0,
+              "misses": 56,
+              "points": 136.0,
+              "accuracy": 0.7083333333333334
+            },
+            "W1": {
+              "queries": 192,
+              "wins": 144,
+              "ties": 0,
+              "misses": 48,
+              "points": 144.0,
+              "accuracy": 0.75
+            }
+          },
+          "paired_w1_minus_raw": {
+            "difference": -0.05208333333333337,
+            "bootstrap_percentile_ci_95": [
+              -0.11979166666666667,
+              0.015625
+            ],
+            "query_scores_improved": 17,
+            "query_scores_worsened": 27,
+            "query_scores_unchanged": 148
+          }
+        }
+      }
+    }
+  }
+}

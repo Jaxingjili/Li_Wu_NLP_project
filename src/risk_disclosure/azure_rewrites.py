@@ -141,10 +141,12 @@ def load_bundle(bundle: Path) -> tuple[list[dict], dict]:
             raise ValueError(f"{file.name}: snapshot hash mismatch")
     requests = list(read_jsonl(requests_path))
     counts = Counter(request["condition"] for request in requests)
-    if (counts != {"W0": 64, "W1": 64, "H": 64}
+    passage_count = manifest["counts"]["formal_passages"]
+    if (passage_count < 1
+            or counts != dict.fromkeys(("W0", "W1", "H"), passage_count)
             or counts != frozen["counts"]
             or requests != make_requests(passages)):
-        raise ValueError("The formal bundle must match the 192 frozen requests.")
+        raise ValueError("The formal bundle must match every frozen request.")
     return requests, frozen
 
 

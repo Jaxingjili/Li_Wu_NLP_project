@@ -1,67 +1,12 @@
 # S&P Global Ratings risk disclosure experiment
 
-We tested whether an LLM can standardize the opening of a financial disclosure while preserving the facts that distinguish it from a similar passage. GPT-4.1 mini and Qwen3.8-27B each ran the same 192 requests on 64 synthetic source passages. The formal benchmark contains 384 outputs. [Read all rewrites side by side](REWRITES.md)
-
-## Results
-
-### Factual fidelity and opening order
-
-Joint passes require both correct facts and the target opening order. The table contains initial single-reviewer Codex judgments. Independent author review is pending. [Review procedure and packets](evaluation/README.md)
-
-![Opening order and factual fidelity. From W0 to W1, driver-first openings rise from 34 to 42 for GPT and from 37 to 51 for Qwen. Faithful rewrites fall from 29 to 10 for GPT and rise from 39 to 52 for Qwen.](figures/style-content.png)
-
-*Figure 1. Both models opened more often with the cause under W1. The number of faithful rewrites moved in opposite directions, falling by 19 for GPT-4.1 mini and rising by 13 for Qwen3.8-27B.*
-
-| Condition | GPT faithful | Qwen faithful | GPT correct order | Qwen correct order | GPT both | Qwen both |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| W0 | 29/64 | 39/64 | 34/64 | 37/64 | 13/64 | 22/64 |
-| W1 | 10/64 | 52/64 | 42/64 | 51/64 | 9/64 | 42/64 |
-| H | 38/64 | 64/64 | 40/64 | 32/64 | 25/64 | 32/64 |
-
-GPT-4.1 mini preserved the facts under W0 only for 25 of the matched sources and under W1 only for six. The corresponding Qwen counts were two and 15. Qwen copied the H reference for all 64 inputs, matching the 32 driver-first inputs and missing all 32 impact-first inputs. GPT-4.1 mini imported financial source details into 25 H outputs. [Azure judgments](evaluation/annotations.jsonl) · [Torch judgments](qwen38/evaluation/annotations.jsonl)
-
-### Wording and factual changes
-
-![Counts for six selected phrases in the originals and both W1 runs. “May” appears in 3 original, 25 GPT W1, and 4 Qwen W1 passages.](figures/wording.png)
-
-*Figure 2. The six phrases illustrate risk framing, cause-and-effect wording, and certainty. Counts use case-insensitive whole-phrase matches, with each of the 64 passages counted at most once per phrase.*
-
-In RG11-A-D, both W1 rewrites opened with the cause. GPT-4.1 mini changed an observed increase in compliance costs to an expectation, while Qwen3.8-27B retained the observed increase. [Full RG11-A-D passages](REWRITES.md#rg11-a-d)
-
-| Text | Compliance cost wording |
-| --- | --- |
-| Original | “… **raising** our compliance costs …” |
-| GPT-4.1 mini W1 | “… **is expected to raise** our compliance costs …” |
-| Qwen3.8-27B W1 | “… **increased** our compliance costs …” |
-
-### Same-fact retrieval
-
-Scores are points across 64 queries. A correct choice earns one point, a tie earns half, and a miss earns zero. Both runs reproduced the same original-text similarities. [Azure scores](retrieval/scores.jsonl) · [Torch scores](qwen38/retrieval/scores.jsonl)
-
-| Encoder | Original | GPT W0 | GPT W1 | Qwen W0 | Qwen W1 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| TF-IDF | 40/64 | 45/64 | 46/64 | 39/64 | 41/64 |
-| Sentence-BERT | 58/64 | 50/64 | 45/64 | 47/64 | 52/64 |
-
-The original text scored highest with Sentence-BERT. The table below shows each run's W1-minus-original change in percentage points with a 95% scenario-bootstrap interval.
-
-| Encoder | GPT W1 minus original | Qwen W1 minus original |
-| --- | ---: | ---: |
-| TF-IDF | +9.4 pp (−3.1 to +21.9) | +1.6 pp (−10.9 to +14.1) |
-| Sentence-BERT | −20.3 pp (−34.4 to −7.8) | −9.4 pp (−21.9 to +1.6) |
-
-![Sentence-BERT comparison for RG12-B-I and all-query W1 ranking changes. The GPT W1 distractor scores 0.923, above the same-fact candidate's 0.865. Across 64 queries, GPT worsens on 16 and improves on 3, while Qwen worsens on 10 and improves on 3.](figures/sentence-bert-similarity.png)
-
-*Figure 3. The RG12-B-I query and its same-fact candidate say that costs stayed higher after implementation. The distractor limits the increase to the implementation period. Sentence-BERT ranked the distractor first for GPT W1 even though the initial review found that all three rewrites preserved the timing distinction. The right panel counts changes in retrieval points across the 64 queries, with ties worth half a point.* [RG12 rewrites](REWRITES.md#rg12)
-
-- **RG07-A-D.** Azure W1 improved the TF-IDF ranking from a miss (0.147 vs. 0.161 on the original texts) to a hit (0.493 vs. 0.405). Both W1 rewrites of the matching fact card weakened an observed demand loss to a possible one. [RG07 rewrites](REWRITES.md#rg07)
-- **RG17.** Qwen W1 generated identical wording for RG17-A-I and RG17-B-I, making a possible fee deferral sound like one that had already occurred. This tied both candidates on two queries for each encoder. [RG17 rewrites](REWRITES.md#rg17)
+We tested whether a language model can standardize the opening of a risk disclosure while preserving the facts that distinguish it from a similar passage. The benchmark covers **64 scenarios and 256 source passages**. GPT-4.1 mini and Qwen3.8-27B each completed the same 768 requests, producing **1,536 rewrites in total**. [Source passages](expansion/passages.jsonl) · [GPT outputs](expansion/generation/results.jsonl) · [Qwen outputs](expansion/qwen/generation/results.jsonl)
 
 ## Controlled benchmark
 
-The 64 synthetic passages come from 16 scenarios grounded in six evidence anchors from S&P Global's FY2024 Form 10-K Item 1A. Each scenario has two fact cards that differ in one declared field, such as direction, scope, or certainty. Each card has a driver-first and an impact-first version. The manifest records the input hashes and the answer key records which opposite-order candidate shares the query's fact card. [Filing anchors](sources.jsonl) · [Fact cards](fact_cards.jsonl) · [Source passages](passages.jsonl) · [Answer key](evaluation_key.jsonl) · [Manifest](manifest.json)
+The original 16 scenarios (RG02–RG17) contribute 64 passages. The 48 added scenarios (RG18–RG65) contribute 192 passages, with 12 new scenarios in each of the four ratings-risk themes. Each scenario has two fact cards that differ in one declared field. Each card is written twice, with either the driver or the impact first. Four passages per scenario yield 256 passages from 128 fact cards.
 
-The formal scenarios are RG02 through RG17. The [early Qwen2.5 pilot](../../pilot/README.md) used 16 other passages. RG01 was a four-passage Azure setup check. The Torch smoke test used RG02 and its 12 outputs are included in the 192 formal Qwen outputs.
+Fourteen evidence anchors from S&P Global's FY2024 Form 10-K Item 1A informed the scenarios. The events, conditions, and outcomes on the fact cards are controlled hypothetical variants. The frozen manifest records the input hashes, and the answer key records each query's matching passage and distractor. [Filing anchors](expansion/sources.jsonl) · [Fact cards](expansion/fact_cards.jsonl) · [Answer key](expansion/evaluation_key.jsonl) · [Manifest](expansion/manifest.json)
 
 ## Generation
 
@@ -71,30 +16,52 @@ The formal scenarios are RG02 through RG17. The [early Qwen2.5 pilot](../../pilo
 | W1 | Apply W0 and add explicit instructions to preserve roles, direction, transmission, outcomes, certainty, conditions, quantities, timing, and mitigation. Leave unstated details unspecified. |
 | H | Infer the source's opening order and apply it to the fixed reference, “A two-day outage at our distribution center could delay customer shipments.” Preserve the reference facts. |
 
-Each model received the same English messages with a 512-token output cap. Fact cards, source-order labels, and retrieval answers were used for evaluation. [Frozen requests](generation/requests.jsonl) · [Azure setup](generation/README.md) · [Torch setup](qwen38/README.md)
+Both models received the same English messages with a 512-token output cap. The original 192 requests and outputs per model were reused, and each model completed 576 new requests under the same prompt conditions. Each JSONL row retains the passage ID, condition, generated text, request checksum, and token counts. [Frozen requests](expansion/generation/requests.jsonl) · [Azure settings](expansion/generation/run_config.json) · [Torch settings](expansion/qwen/generation/run_summary.json)
 
-| Model | Runtime | Outputs | Input tokens | Output tokens |
-| --- | --- | ---: | ---: | ---: |
-| GPT-4.1 mini, version 2025-04-14 | Azure OpenAI v1 Responses | 192 | 19,359 | 5,848 |
-| Qwen3.8-27B | NYU Torch CPU, BF16, greedy decoding, thinking disabled | 192 | 21,035 | 4,401 |
+| Model | Runtime | Original outputs | New outputs | Total outputs | Input tokens | Output tokens |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-4.1 mini, version 2025-04-14 | Azure OpenAI | 192 | 576 | 768 | 79,740 | 25,438 |
+| Qwen3.8-27B | NYU Torch CPU, BF16, greedy decoding, thinking disabled | 192 | 576 | 768 | 86,468 | 20,241 |
 
-The JSONL outputs retain the passage ID, condition, exact generated text, request checksum, and token counts. [Azure outputs](generation/results.jsonl) · [Torch outputs](qwen38/generation/results.jsonl)
+## Results
+
+### Same-fact retrieval
+
+Each query has two candidates from the same scenario, both written in the order opposite to the query's source passage. One candidate shares its fact card and the other changes one fact. The query and candidates all use the same text view, either original, W0, or W1. A correct ranking earns one point, a tie earns half a point, and a miss earns zero.
+
+| Queries | Encoder | Original text | GPT W0 | GPT W1 | Qwen W0 | Qwen W1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| All 256 | TF-IDF | 185 | 168 | 180 | 172 | 178 |
+| All 256 | Sentence-BERT | 212 | 178 | 169 | 183 | 196 |
+| 192 added | TF-IDF | 146 | 126 | 136 | 133 | 138 |
+| 192 added | Sentence-BERT | 154 | 128 | 124 | 136 | 144 |
+
+Across all 256 queries, Sentence-BERT earned 212 points on the original texts, 169 on GPT W1, and 196 on Qwen W1. The paired W1-minus-original differences were −16.8 and −6.3 percentage points, respectively. The 95% scenario-bootstrap intervals were [−23.8, −9.0] for GPT and [−12.1, −0.4] for Qwen.
+
+On the 192 added queries alone, the declines were 15.6 percentage points for GPT and 5.2 for Qwen. The intervals were [−23.4, −7.8] and [−12.0, +1.6] percentage points. GPT's decline recurred in the new batch. The new-batch interval for Qwen and the new-batch TF-IDF intervals for both models included zero. [GPT score summary](expansion/retrieval/summary.json) · [Qwen score summary](expansion/qwen/retrieval/summary.json)
+
+For RG18-A-D, GPT W1 changed “only at quarter-end” to “primarily at the end of the quarter,” and Sentence-BERT switched from the matching passage to the distractor. For RG21-A-D, the ranking improved even though the rewrite introduced uncertainty about an impact the source described as having already occurred. Retrieval measures candidate ranking. Evaluating factual fidelity requires a separate check of the text. [Query-level scores](expansion/retrieval/scores.jsonl) · [GPT outputs](expansion/generation/results.jsonl)
+
+### Factual fidelity and opening order
+
+The H prompt asks each model to retain the fixed reference facts and match the source passage's opening order. The table reports the initial Codex review for GPT and the verified exact-reference matches against the target order for Qwen. A joint pass requires both criteria.
+
+| Model and scope | Reference facts preserved | Opening order matched | Both |
+| --- | ---: | ---: | ---: |
+| GPT, all 256 H outputs | 168/256 | 150/256 | 99/256 |
+| Qwen, all 256 H outputs | 256/256 | 128/256 | 128/256 |
+| GPT, 192 added H outputs | 130/192 | 110/192 | 74/192 |
+| Qwen, 192 added H outputs | 192/192 | 96/192 | 96/192 |
+
+Qwen reproduced the driver-first reference sentence on all 256 H requests. That satisfied the order requirement on the 128 driver-first targets. On the 128 impact-first targets, it preserved the facts and opened with the driver every time. The scoring dimensions capture two separate capabilities. [GPT original H review](evaluation/summary.json) · [GPT added H review](expansion/evaluation/azure_h_additions_summary.json) · [Qwen exact-match summary](expansion/qwen/generation/run_summary.json)
+
+Passage-level W0/W1 fidelity and opening-order judgments cover the **original 64 passages**. In that subset, GPT's faithful rewrites fell from 29 under W0 to 10 under W1, and Qwen's rose from 39 to 52. Review of the added W0/W1 outputs and independent author review are pending. The original figures and side-by-side examples document the 16-scenario subset. [Original subset analysis and figures](REPORT_DRAFTING_BRIEF.md) · [Original rewrites](REWRITES.md)
 
 ## Evaluation and reproduction
 
-The fidelity assessment checks whether W0 and W1 retain the source facts and whether H retains the fixed reference facts. The order assessment labels the first substantive clause. W0 and W1 target a driver-first opening. H targets the source's opening. [Evaluation procedure](evaluation/README.md)
+Run `python3 benchmarks/ratings/expansion/validate.py` from the repository root to check the 64-scenario snapshot. TF-IDF fits word unigrams and bigrams on the 256 original passages. Sentence-BERT uses the pinned encoder and normalized embeddings. The paired bootstrap resamples scenarios across 2,000 draws, keeping the four related queries together. [Snapshot verification](README.md#verify-the-snapshot) · [Scoring and rerun commands](expansion/REPORT.md#reproduce-the-results)
 
-For retrieval, each query has one same-fact candidate and one distractor from the same scenario. Both candidates use the opposite source order. Query and candidates are all original, all W0, or all W1 in a given comparison. TF-IDF uses word unigrams and bigrams fitted once on the original passages. Sentence-BERT uses normalized embeddings from a pinned checkpoint. The paired bootstrap resamples all four queries per scenario together across 2,000 draws. [Retrieval procedure](retrieval/README.md)
-
-Use the linked commands to verify the inputs, regenerate outputs, or reproduce scoring from the published JSONL. [Input validation](README.md#verify-the-snapshot) · [Azure generation](generation/README.md) · [Torch generation and scoring](qwen38/README.md) · [Retrieval commands](retrieval/README.md)
-
-With Matplotlib installed, regenerate the figures from the saved JSONL files by running these commands from the repository root.
-
-```sh
-python benchmarks/ratings/figures/plot_style_content.py
-python benchmarks/ratings/figures/plot_wording.py
-python benchmarks/ratings/figures/plot_similarity.py
-```
+The findings describe a controlled benchmark drawn from one company's disclosures under a fixed prompt set. The 16-passage Qwen2.5 pilot and the four FY2022 filing excerpts below are separate exploratory exercises. [Pilot workflow and results](../../pilot/README.md)
 
 ## Real filing excerpts
 
