@@ -8,13 +8,31 @@ We tested whether an LLM can standardize the opening of a financial disclosure w
 
 Joint passes require both correct facts and the target opening order. The table contains initial single-reviewer Codex judgments. Independent author review is pending. [Review procedure and packets](evaluation/README.md)
 
+![Opening order and factual fidelity. From W0 to W1, driver-first openings rise from 34 to 42 for GPT and from 37 to 51 for Qwen. Faithful rewrites fall from 29 to 10 for GPT and rise from 39 to 52 for Qwen.](figures/style-content.png)
+
+*Figure 1. Both models opened more often with the cause under W1. The number of faithful rewrites moved in opposite directions, falling by 19 for GPT-4.1 mini and rising by 13 for Qwen3.8-27B.*
+
 | Condition | GPT faithful | Qwen faithful | GPT correct order | Qwen correct order | GPT both | Qwen both |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | W0 | 29/64 | 39/64 | 34/64 | 37/64 | 13/64 | 22/64 |
 | W1 | 10/64 | 52/64 | 42/64 | 51/64 | 9/64 | 42/64 |
 | H | 38/64 | 64/64 | 40/64 | 32/64 | 25/64 | 32/64 |
 
-W1's effect on factual fidelity differed across runs. GPT-4.1 mini preserved the facts under W0 only for 25 of the matched sources and under W1 only for six. The corresponding Qwen counts were two and 15. In RG11-A-D, Qwen W1 preserved an observed increase in compliance costs. GPT-4.1 mini W1 changed the increase to an expectation. Qwen copied the H reference for all 64 inputs, matching the 32 driver-first inputs and missing all 32 impact-first inputs. GPT-4.1 mini imported financial source details into 25 H outputs. [RG11-A-D rewrites](REWRITES.md#rg11-a-d) · [Azure judgments](evaluation/annotations.jsonl) · [Torch judgments](qwen38/evaluation/annotations.jsonl)
+GPT-4.1 mini preserved the facts under W0 only for 25 of the matched sources and under W1 only for six. The corresponding Qwen counts were two and 15. Qwen copied the H reference for all 64 inputs, matching the 32 driver-first inputs and missing all 32 impact-first inputs. GPT-4.1 mini imported financial source details into 25 H outputs. [Azure judgments](evaluation/annotations.jsonl) · [Torch judgments](qwen38/evaluation/annotations.jsonl)
+
+### Wording and factual changes
+
+![Counts for six selected phrases in the originals and both W1 runs. “May” appears in 3 original, 25 GPT W1, and 4 Qwen W1 passages.](figures/wording.png)
+
+*Figure 2. The six phrases illustrate risk framing, cause-and-effect wording, and certainty. Counts use case-insensitive whole-phrase matches, with each of the 64 passages counted at most once per phrase.*
+
+In RG11-A-D, both W1 rewrites opened with the cause. GPT-4.1 mini changed an observed increase in compliance costs to an expectation, while Qwen3.8-27B retained the observed increase. [Full RG11-A-D passages](REWRITES.md#rg11-a-d)
+
+| Text | Compliance cost wording |
+| --- | --- |
+| Original | “… **raising** our compliance costs …” |
+| GPT-4.1 mini W1 | “… **is expected to raise** our compliance costs …” |
+| Qwen3.8-27B W1 | “… **increased** our compliance costs …” |
 
 ### Same-fact retrieval
 
@@ -32,7 +50,10 @@ The original text scored highest with Sentence-BERT. The table below shows each 
 | TF-IDF | +9.4 pp (−3.1 to +21.9) | +1.6 pp (−10.9 to +14.1) |
 | Sentence-BERT | −20.3 pp (−34.4 to −7.8) | −9.4 pp (−21.9 to +1.6) |
 
-- **RG12-B-I.** With Azure W1, Sentence-BERT switched from ranking the same-fact passage first (0.914 vs. 0.852 on the original texts) to ranking the distractor first (0.865 vs. 0.923). All three W1 texts retained the timing distinction in the initial review. [RG12 rewrites](REWRITES.md#rg12)
+![Sentence-BERT comparison for RG12-B-I and all-query W1 ranking changes. The GPT W1 distractor scores 0.923, above the same-fact candidate's 0.865. Across 64 queries, GPT worsens on 16 and improves on 3, while Qwen worsens on 10 and improves on 3.](figures/sentence-bert-similarity.png)
+
+*Figure 3. The RG12-B-I query and its same-fact candidate say that costs stayed higher after implementation. The distractor limits the increase to the implementation period. Sentence-BERT ranked the distractor first for GPT W1 even though the initial review found that all three rewrites preserved the timing distinction. The right panel counts changes in retrieval points across the 64 queries, with ties worth half a point.* [RG12 rewrites](REWRITES.md#rg12)
+
 - **RG07-A-D.** Azure W1 improved the TF-IDF ranking from a miss (0.147 vs. 0.161 on the original texts) to a hit (0.493 vs. 0.405). Both W1 rewrites of the matching fact card weakened an observed demand loss to a possible one. [RG07 rewrites](REWRITES.md#rg07)
 - **RG17.** Qwen W1 generated identical wording for RG17-A-I and RG17-B-I, making a possible fee deferral sound like one that had already occurred. This tied both candidates on two queries for each encoder. [RG17 rewrites](REWRITES.md#rg17)
 
@@ -66,6 +87,14 @@ The fidelity assessment checks whether W0 and W1 retain the source facts and whe
 For retrieval, each query has one same-fact candidate and one distractor from the same scenario. Both candidates use the opposite source order. Query and candidates are all original, all W0, or all W1 in a given comparison. TF-IDF uses word unigrams and bigrams fitted once on the original passages. Sentence-BERT uses normalized embeddings from a pinned checkpoint. The paired bootstrap resamples all four queries per scenario together across 2,000 draws. [Retrieval procedure](retrieval/README.md)
 
 Use the linked commands to verify the inputs, regenerate outputs, or reproduce scoring from the published JSONL. [Input validation](README.md#verify-the-snapshot) · [Azure generation](generation/README.md) · [Torch generation and scoring](qwen38/README.md) · [Retrieval commands](retrieval/README.md)
+
+With Matplotlib installed, regenerate the figures from the saved JSONL files by running these commands from the repository root.
+
+```sh
+python benchmarks/ratings/figures/plot_style_content.py
+python benchmarks/ratings/figures/plot_wording.py
+python benchmarks/ratings/figures/plot_similarity.py
+```
 
 ## Real filing excerpts
 
