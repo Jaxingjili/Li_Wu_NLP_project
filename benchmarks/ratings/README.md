@@ -1,47 +1,35 @@
 # S&P Ratings rewrite benchmark
 
-The formal input snapshot contains 16 scenarios, 32 fact cards and 64 English passages. The scenarios use hypothetical facts grounded in S&P Global's FY2024 Item 1A ratings-risk disclosures. Conditions, events and outcomes in the synthetic passages are experimental inputs.
+The formal benchmark contains **64 scenarios, 128 fact cards, and 256 English source passages**. Its four ratings-risk themes each contribute 16 scenarios. The cases use controlled hypothetical facts grounded in 14 evidence anchors from S&P Global's FY2024 Item 1A.
 
-Compare the two formal runs and browse the generated text by original passage. [GPT‑4.1 mini vs. Qwen3.8‑27B](REPORT.md#results) · [All 384 rewrites](REWRITES.md)
+GPT-4.1 mini and Qwen3.8-27B each completed 768 requests. Each passage has a W0 rewrite, a W1 rewrite, and an H rewrite from each model. [Experiment report](REPORT.md) · [GPT outputs](expansion/generation/results.jsonl) · [Qwen outputs](expansion/qwen/generation/results.jsonl)
 
-The 64-scenario expansion reuses the original 16 scenarios and adds 48. [Expanded benchmark results](expansion/REPORT.md)
-
-See the [Azure generation setup](generation/README.md) for the frozen Azure requests and run settings.
-
-See the [Fidelity and opening-order review](evaluation/README.md) for the initial scores and the independent review packet.
-
-See the [Retrieval procedure](retrieval/README.md) for the same-fact comparison using TF-IDF and Sentence-BERT.
-
-## What changed
-
-- Reserved RG01 for the completed pilot. The formal set contains RG02 through RG17, with four groups per ratings-risk theme.
-- Added RG17. Wider credit spreads cause corporate issuers to postpone bond offerings, which could defer the rating fees due at issuance to the following quarter (card A) or did defer them (card B).
-- Reviewed all 16 formal groups for same-card equivalence, the intended A/B difference and which clause comes first. Clarified 22 passages in 13 retained scenarios, mainly to align causality, scope or modality across the two writing orders.
-- Verified 64 retrieval queries. Each query has an opposite-order passage from its own fact card as the answer and an opposite-order passage from the other card in its scenario as the distractor. The correct candidate is first for 32 queries and second for 32.
-- Verified exact slicing offsets for four FY2022 Item 1A excerpts. Their case-study role is separate from the scored controlled benchmark. The index records chunk numbers, offsets, token counts and hashes.
-
-## Read the inputs
+## Read the inputs and scores
 
 | File | Contents |
 | --- | --- |
-| [review.md](review.md) | All 16 scenarios with the four passages and their candidate matches. |
-| [passages.jsonl](passages.jsonl) | Formal source text for the rewrite runner. |
-| [fact_cards.jsonl](fact_cards.jsonl) | Structured facts for human scoring. |
-| [evaluation_key.jsonl](evaluation_key.jsonl) | Order labels and exact retrieval answers. |
-| [sources.jsonl](sources.jsonl) | Six FY2024 filing anchors and their attribution scope. |
-| [real_excerpt_index.jsonl](real_excerpt_index.jsonl) | Provenance for the four FY2022 case-study excerpts. |
-| [manifest.json](manifest.json) | The frozen snapshot and SHA-256 hashes. |
+| [Source passages](expansion/passages.jsonl) | All 256 controlled passages. |
+| [Fact cards](expansion/fact_cards.jsonl) | Two cards per scenario, differing in one declared field. |
+| [Evaluation key](expansion/evaluation_key.jsonl) | Target opening orders, matching candidates, and distractors. |
+| [Filing anchors](expansion/sources.jsonl) | Fourteen FY2024 filing anchors and their attribution scope. |
+| [Real excerpt index](real_excerpt_index.jsonl) | Provenance for the four exploratory FY2022 filing excerpts. |
+| [Manifest](expansion/manifest.json) | Frozen scenario IDs and SHA-256 hashes. |
+| [GPT retrieval scores](expansion/retrieval/summary.json) · [Qwen retrieval scores](expansion/qwen/retrieval/summary.json) | Same-fact retrieval scores and scenario-bootstrap intervals. |
 
-For example, `RG17-A-D` matches `RG17-A-I`. Both say that fees **could** be deferred. The distractor `RG17-B-I` says the deferral **occurred**. Both candidates start with the impact.
+Each scenario has a driver-first and impact-first passage for both cards. For example, `RG17-A-D` matches `RG17-A-I` because both say that rating fees **could** be deferred. The opposite-order distractor `RG17-B-I` says the deferral **occurred**.
+
+## Original subset and review
+
+RG02–RG17 form the original 16-scenario, 64-passage subset. RG18–RG65 add 48 scenarios and 192 passages. The original review packet and side-by-side rewrite viewer cover RG02–RG17. [Original passage review](review.md) · [Original rewrites](REWRITES.md) · [Original review procedure](evaluation/README.md)
+
+The full snapshot has retrieval scores and H scores. Passage-level W0/W1 fidelity and opening-order judgments cover the original subset, and independent author review is pending. [Evaluation results](REPORT.md#results)
 
 ## Verify the snapshot
 
-From the repository root:
+Run this command from the repository root.
 
 ```sh
-python3 benchmarks/ratings/validate.py
+python3 benchmarks/ratings/expansion/validate.py
 ```
 
-To recheck the original extracts, add `--item-1a-dir PATH`. That directory should contain the archive text at `YEAR/ACCESSION.txt`. FY2022 offsets are zero-based and exclude the end. They refer to that extracted Item 1A text.
-
-The text review is a first pass. Independent course-author review remains pending. The validation script checks the frozen files, IDs, card differences and pair assignments. It cannot judge whether two English passages express the same facts.
+Add `--item-1a-dir PATH` to verify filing anchors and excerpt offsets against archive text stored at `YEAR/ACCESSION.txt`. FY2022 offsets are zero-based and use an exclusive end. The validator checks frozen inputs, declared card differences, and pair assignments. Human review assesses factual equivalence between English passages. [Reproduction commands](expansion/REPORT.md#reproduce-the-results)

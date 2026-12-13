@@ -1,6 +1,6 @@
 # Frozen requests and Azure generation
 
-Both models use the 192 requests in this directory. Each request carries one input passage and its W0, W1, or H instruction. The run configuration records the input, prompt, and request hashes. [Request JSONL](requests.jsonl) · [Prompt conditions](../REPORT.md#generation) · [Run configuration](run_config.json)
+Both models used the 192 original requests in this directory. Each request carries one source passage and its W0, W1, or H instruction. The run configuration records the input, prompt, and request hashes. The full benchmark contains 768 requests per model. [Original requests](requests.jsonl) · [Full request set](../expansion/generation/requests.jsonl) · [Prompt conditions](../REPORT.md#generation) · [Original run configuration](run_config.json)
 
 ## Verify the requests and outputs
 

@@ -1,6 +1,6 @@
 # Fidelity and opening-order review
 
-Codex provided the initial judgments for both models. Independent author review is pending. [Formal results](../REPORT.md#factual-fidelity-and-opening-order)
+The review packets on this page cover the original 64 passages. Codex provided the initial judgments for both models. Independent author review is pending. [Full H results](../REPORT.md#factual-fidelity-and-opening-order) · [Initial H review for the 192 added passages](../expansion/evaluation/azure_h_additions_summary.json)
 
 ## Scoring procedure
 

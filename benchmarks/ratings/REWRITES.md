@@ -1,6 +1,6 @@
-# All formal rewrites
+# Original 64-passage subset rewrites
 
-Browse 64 source passages and all 384 outputs from the two formal runs. Each passage shows GPT‑4.1 mini and Qwen3.8‑27B side by side for W0, W1, and H.
+Browse the original 64 source passages and their 384 outputs. Each passage shows GPT‑4.1 mini and Qwen3.8‑27B side by side for W0, W1, and H. The full 256-passage outputs are available as JSONL. [Full GPT outputs](expansion/generation/results.jsonl) · [Full Qwen outputs](expansion/qwen/generation/results.jsonl)
 
 W0 and W1 rewrite the source. H applies the source’s opening order to the fixed reference about a two-day distribution-center outage and a possible shipment delay.
 

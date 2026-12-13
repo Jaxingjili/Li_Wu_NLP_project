@@ -1,4 +1,6 @@
-# Same-fact retrieval
+# Same-fact retrieval for the original subset
+
+This page documents the original 64-query run. [Full 256-query results](../REPORT.md#same-fact-retrieval) · [Full benchmarking commands](../expansion/REPORT.md#reproduce-the-results)
 
 Each of the 64 queries ranks two opposite-order passages from the same scenario. One candidate shares the query's fact card and the other uses the competing card. Candidate IDs stay fixed for original text, W0, and W1. Both candidates and the query use the same text view. Correct choices earn one point and ties earn half. [Formal results](../REPORT.md#same-fact-retrieval)
 
